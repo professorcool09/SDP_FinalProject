@@ -31,9 +31,9 @@ function [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_
 
     % Goal progress changes
     % May not match up with questions properly
-    yesGoal = [200 0 150 0 -300 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0];
+    yesGoal = [200 0 150 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0];
 
-    noGoal = zeros(1,20);
+    noGoal = [0 100 0 50 300 600 80 75 100 40 50 200 30 120 30 300 150 100 200 400 ];
     % Provides random order of unique question indexes based on requested
     % num of questions
     order = randperm(length(questions), num_questions);
