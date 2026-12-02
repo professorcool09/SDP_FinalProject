@@ -72,7 +72,7 @@ for current_question = 1:num_questions
     [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_questions);
     
     % Displays question
-    title(questions(1), "FontSize",28)
+    title(questions(1), "FontSize",14)
 
     % Checks whether yes or no is chosen and only those two
     [row_clicked,col_clicked] = getMouseInput(game_scene);
