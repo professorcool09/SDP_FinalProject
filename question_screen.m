@@ -114,3 +114,5 @@ while ~isComplete
     [isComplete, message] = completion_checker(num_questions - current_question, startingGoal, startingBank);
     current_question = current_question + 1;
 end
+
+disp(message)
