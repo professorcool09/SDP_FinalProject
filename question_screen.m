@@ -11,6 +11,16 @@ toilet_sprite = 10*32 +13;
 sink_sprite = 9*32 +14;
 stove_sprite = 8*32 + 12;
 blue_square = 5*32 + 9;
+
+dollar_sprite = 28 * 32 + 20;
+colon_sprite = 29 * 32 + 30;
+sprite0 = 29 * 32 + 20;
+empty_bar = 26 * 32 + 24;
+full_bar = 27 * 32 + 24;
+letterA = 30 * 32 + 20;
+letterN = 31 * 32 + 20;
+yesoption = 25 * 32 + 24;
+nooption = 25 * 32 + 25;
 game_scene= simpleGameEngine('retro_pack.png' , 16,16,5,[150,150,150]);
 
 background = ones(12,15) * blank_sprite;
@@ -27,7 +37,7 @@ background(3, 5) = chair_sprite;
 %table
 background(3,4) = table_sprite;
 %bed
-background(10, 3) = bed_sprite;
+background(8, 3) = bed_sprite;
 %bathroom
 background(3, 9) = toilet_sprite;
 background(3,10) = sink_sprite;
@@ -36,4 +46,38 @@ background(5,3) = stove_sprite;
 %question 1
 background(6:7, 5:7) = blue_square;
 background(6:7, 9:11) = blue_square;
+
+background(size(background,1) - 3, 3) = dollar_sprite;
+background(size(background,1) - 3, 4) = colon_sprite;
+background(size(background,1) - 3, 5) = sprite0 + 5;
+background(size(background,1) - 3, 6) = sprite0 + 0;
+background(size(background,1) - 3, 7) = sprite0 + 0;
+
+progressidx = 3;
+background(size(background,1) - 2, progressidx:(size(background, 2) - 2)) = empty_bar;
+startingBank = 500;
+startingGoal = 0;
+
 drawScene(game_scene, background, foreground)
+
+num_questions = 3;
+%current_question = 1;
+for current_question = 1:num_questions
+    [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_questions);
+    title(questions(1), "FontSize",28)
+    [row_clicked,col_clicked] = getMouseInput(game_scene);
+    while(background(row_clicked, col_clicked) ~= blue_square)
+        [row_clicked,col_clicked] = getMouseInput(game_scene);
+    end
+    if background(row_clicked, col_clicked) == blue_square
+        startingBank = startingBank + yesBank(current_question);
+        startingGoal = startingGoal + yesGoal(current_question);
+        disp("1 " + startingBank);
+        disp("2 " + startingGoal);
+        disp("3 " + (mod(startingBank,100) - mod(startingBank,10)))
+        background(size(background,1) - 3, 5) = sprite0 + floor(startingBank / 100);
+        background(size(background,1) - 3, 6) = sprite0 + floor(mod(startingBank,100)/10);
+        background(size(background,1) - 3, 7) = sprite0 + floor(mod(startingBank, 10));
+        drawScene(game_scene, background, foreground)
+    end
+end
