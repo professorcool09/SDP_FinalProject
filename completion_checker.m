@@ -1,7 +1,7 @@
 %completion function checker
 function [isComplete, message] = completion_checker(questionsRemaining, gameScore)
 
-    if questionsRemaining == 0 || bankBalance == 0
+    if questionsRemaining == 0 || bankBalance <= 0
         isComplete = true;
         message = 'Defeat: Goal Not Met';   
     elseif gameScore >= 100 
