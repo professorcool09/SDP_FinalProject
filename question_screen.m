@@ -65,11 +65,16 @@ drawScene(game_scene, background, foreground)
 
 
 %Question randomizing logic
-%
+%Current number of questions for demo is 3
 num_questions = 3;
 for current_question = 1:num_questions
+    % Calls our questionRandomizer function
     [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_questions);
+    
+    % Displays question
     title(questions(1), "FontSize",28)
+
+    % Checks whether yes or no is chosen and only those two
     [row_clicked,col_clicked] = getMouseInput(game_scene);
     while(background(row_clicked, col_clicked) ~= blue_square && background(row_clicked, col_clicked) ~= nooption)
         [row_clicked,col_clicked] = getMouseInput(game_scene);
@@ -80,9 +85,14 @@ for current_question = 1:num_questions
     else
         startingBank = startingBank + noBank(current_question);
         startingGoal = startingGoal + noGoal(current_question);
+
+        % Updates visual progress bar
         progressidx = progressidx + 2;
         background(size(background,1) - 2, 3:progressidx) = full_bar;
     end
+
+    % Updates bank balance values (look to upgrade this to a function to
+    % allow for more than 3 digit numbers in bank balance. 
     background(size(background,1) - 3, 5) = sprite0 + floor(startingBank / 100);
     background(size(background,1) - 3, 6) = sprite0 + floor(mod(startingBank,100)/10);
     background(size(background,1) - 3, 7) = sprite0 + floor(mod(startingBank, 10));

@@ -1,4 +1,5 @@
 function [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_questions)
+    %Current question bank: 
     questions = {
         'You receive a $1000 paycheck. Will you save $200?'
         'You have $500. Will you spend $100 on new clothes?'
@@ -22,18 +23,23 @@ function [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_
         'Your phone breaks. Will you spend $400 replacing it?'
     };
     % Bank balance changes
+    % May not match up with questions properly
     yesBank = [-200 -100 -150 -50 -300 -600 -80 -75 -100 -40 -50 -200 -30 -120 -30 -300 -150 -100 -200 -400];
 
     noBank = zeros(1,20);
     noBank(10) = -60;
 
     % Goal progress changes
+    % May not match up with questions properly
     yesGoal = [200 0 150 0 -300 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0];
 
     noGoal = zeros(1,20);
-
+    % Provides random order of unique question indexes based on requested
+    % num of questions
     order = randperm(length(questions), num_questions);
-
+    
+    % Creates the list of questions and values based on the indexes
+    % generated previously
     questions = questions(order);
     yesBank = yesBank(order);
     noBank = noBank(order);
