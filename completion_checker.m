@@ -1,5 +1,5 @@
 %completion function checker
-function [isComplete, message] = completion_checker(questionsRemaining, gameScore)
+function [isComplete, message] = completion_checker(questionsRemaining, gameScore, bankBalance)
 
     if questionsRemaining == 0 || bankBalance <= 0
         isComplete = true;
