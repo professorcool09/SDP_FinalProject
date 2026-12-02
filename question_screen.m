@@ -66,7 +66,7 @@ drawScene(game_scene, background, foreground)
 
 %Question randomizing logic
 %Current number of questions for demo is 3
-num_questions = 3;
+num_questions = 10;
 for current_question = 1:num_questions
     % Calls our questionRandomizer function
     [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_questions);
