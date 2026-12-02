@@ -89,6 +89,7 @@ while ~isComplete
             % Updates visual progress bar
             progressidx = progressidx + 2;
             background(size(background,1) - 2, 3:progressidx) = full_bar;
+        end
     else
         startingBank = startingBank + noBank(current_question);
         startingGoal = startingGoal + noGoal(current_question);
@@ -96,6 +97,7 @@ while ~isComplete
             % Updates visual progress bar
             progressidx = progressidx + 2;
             background(size(background,1) - 2, 3:progressidx) = full_bar;
+        end
     end
     
 
