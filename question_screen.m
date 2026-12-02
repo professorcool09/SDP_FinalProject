@@ -66,7 +66,7 @@ drawScene(game_scene, background, foreground)
 
 %Question randomizing logic
 %Current number of questions for demo is 3
-num_questions = 3;
+num_questions = 10;
 current_question = 1;
 [isComplete, message] = completion_checker(num_questions, startingGoal, startingBank);
 while ~isComplete
@@ -107,6 +107,10 @@ while ~isComplete
     background(size(background,1) - 3, 6) = sprite0 + floor(mod(startingBank,100)/10);
     background(size(background,1) - 3, 7) = sprite0 + floor(mod(startingBank, 10));
     drawScene(game_scene, background, foreground)
-
+    
+    disp("1: " + (num_questions - current_question))
+    disp("2: " + startingGoal)
+    disp("3: " + startingBank)
     [isComplete, message] = completion_checker(num_questions - current_question, startingGoal, startingBank);
+    current_question = current_question + 1;
 end
