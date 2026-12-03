@@ -1,2 +1,0 @@
-function question = questionRandomizer(questionList)
-    qListPlaceholder = ["You just received your biweekly paycheck. Will you put at least 20% of it into savings?", "You have $500 in your bank account. Will you spend $100 on new clothes?"]
