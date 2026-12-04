@@ -1,7 +1,8 @@
 function foreground = balanceDisplay(bankBalance, goalProgress, foreground)
-    dollar_sprite = 28 * 32 + 20;
-    colon_sprite = 29 * 32 + 30;
     sprite0 = 29 * 32 + 20;
+    empty_bar = 26 * 32 + 24;
+    full_bar = 27 * 32 + 24;
+    progressFullfilled = 11;
 
     if (floor(bankBalance/100000) > 0)
         foreground(size(foreground,1) - 3, 5) = sprite0 + 9;
@@ -37,12 +38,14 @@ function foreground = balanceDisplay(bankBalance, goalProgress, foreground)
         foreground(size(foreground,1) - 3, 7) = 1;
         foreground(size(foreground,1) - 3, 8) = 1;
         foreground(size(foreground,1) - 3, 9) = 1;
+
     elseif (bankBalance > 0)
         foreground(size(foreground,1) - 3, 5) = sprite0 + bankBalance;
         foreground(size(foreground,1) - 3, 6) = 1;
         foreground(size(foreground,1) - 3, 7) = 1;
         foreground(size(foreground,1) - 3, 8) = 1;
         foreground(size(foreground,1) - 3, 9) = 1;
+
     else
         foreground(size(foreground,1) - 3, 5) = sprite0;
         foreground(size(foreground,1) - 3, 6) = 1;
@@ -50,8 +53,7 @@ function foreground = balanceDisplay(bankBalance, goalProgress, foreground)
         foreground(size(foreground,1) - 3, 8) = 1;
         foreground(size(foreground,1) - 3, 9) = 1;
     end
-
     
-
-        
+    floor(goalProgress/progressFullfilled)
+    
 end
