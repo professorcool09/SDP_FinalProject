@@ -14,7 +14,7 @@ letterT = 31*32 + 26;
 letterA = 30*32 +20;
 letterR = 31*32 + 24;
 
-title("Will you survive as a broke college student?", FontSize = 14);
+
 
 background = ones(10,15) * blank_sprite;
 foreground = ones(size(background))* blank_sprite;
@@ -39,10 +39,8 @@ background(5,3) = stove_sprite;
 
 %start button
 background(5:7, 6:10 ) = blue_square;
-foreground(6,6) = letterS;
-foreground(6, 7) = letterT;
-foreground(6, 8) = letterA;
-foreground(6, 9) = letterR;
-foreground(6,10)= letterT;
+
 
 drawScene(game_scene, background, foreground)
+text(420,450, 'START' , "FontSize", 50, "FontWeight","bold")
+title("Will you survive as a broke college student?", FontSize = 14);

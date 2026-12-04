@@ -17,10 +17,7 @@ colon_sprite = 29 * 32 + 30;
 sprite0 = 29 * 32 + 20;
 empty_bar = 26 * 32 + 24;
 full_bar = 27 * 32 + 24;
-letterA = 30 * 32 + 20;
-letterN = 31 * 32 + 20;
-yesoption = 25 * 32 + 24;
-nooption = 25 * 32 + 25;
+
 game_scene= simpleGameEngine('retro_pack.png' , 16,16,5,[150,150,150]);
 
 background = ones(12,15) * blank_sprite;
@@ -45,14 +42,12 @@ background(3,10) = sink_sprite;
 background(5,3) = stove_sprite;
 %question 1
 background(6:7, 5:7) = blue_square;
-background(6:7, 9:11) = nooption;
+background(6:7, 9:11) = blue_square;
 
 %bank balance indicator
 foreground(size(background,1) - 3, 3) = dollar_sprite;
 foreground(size(background,1) - 3, 4) = colon_sprite;
-%foreground(size(background,1) - 3, 5) = sprite0 + 5;
-%foreground(size(background,1) - 3, 6) = sprite0 + 0;
-%foreground(size(background,1) - 3, 7) = sprite0 + 0;
+
 
 %Progress indicator
 progressidx = 3;
@@ -65,8 +60,8 @@ start_screen(game_scene)
 
 
 %Question randomizing logic
-%Current number of questions for demo is 3
-num_questions = 10;
+%Current number of questions to run game
+num_questions = 20;
 current_question = 1;
 
 % Calls our questionRandomizer function
@@ -79,7 +74,8 @@ while(background(row_clicked, col_clicked) ~= blue_square && background(row_clic
 end
 foreground = balanceDisplay(startingBank, startingGoal, foreground);
 drawScene(game_scene, background, foreground)
-
+text(365, 470, 'YES', "FontSize", 28)
+text(700, 470, 'NO', "FontSize", 28)
 % Calls our end condition function, which outputs a true or false if the
 % game is completed or not
 [isComplete, message] = completion_checker(num_questions, startingGoal, startingBank);
@@ -92,7 +88,7 @@ while ~isComplete
     while(background(row_clicked, col_clicked) ~= blue_square && background(row_clicked, col_clicked) ~= nooption)
         [row_clicked,col_clicked] = getMouseInput(game_scene);
     end
-    if background(row_clicked, col_clicked) == blue_square
+    if (row_clicked >= 6 && row_clicked <= 7) && (col_clicked >= 5 && col_clicked <= 7)
         startingBank = startingBank + yesBank(current_question);
         startingGoal = startingGoal + yesGoal(current_question);
         if yesGoal(current_question) > 0
@@ -100,7 +96,7 @@ while ~isComplete
             progressidx = progressidx + 2;
             background(size(background,1) - 2, 3:progressidx) = full_bar;
         end
-    else
+    elseif (row_clicked >= 6 && row_clicked <= 7) && (col_clicked >= 9 && col_clicked <= 11)
         startingBank = startingBank + noBank(current_question);
         startingGoal = startingGoal + noGoal(current_question);
         if noGoal(current_question) > 0
