@@ -1,6 +1,4 @@
-clc
-clear
-close all
+function start_screen(game_scene)
 
 blank_sprite = 1;
 wall_sprite = 17;
@@ -15,7 +13,7 @@ letterS = 31*32 + 25;
 letterT = 31*32 + 26;
 letterA = 30*32 +20;
 letterR = 31*32 + 24;
-game_scene= simpleGameEngine('retro_pack.png' , 16,16,5,[150,150,150]);
+
 title("Will you survive as a broke college student?", FontSize = 14);
 
 background = ones(10,15) * blank_sprite;

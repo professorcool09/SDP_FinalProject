@@ -61,8 +61,7 @@ progressidx = progressidx-1;
 startingBank = 500;
 startingGoal = 0;
 
-foreground = balanceDisplay(startingBank, startingGoal, foreground);
-drawScene(game_scene, background, foreground)
+start_screen(game_scene)
 
 
 %Question randomizing logic
@@ -72,6 +71,14 @@ current_question = 1;
 
 % Calls our questionRandomizer function
 [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_questions);
+
+%Calls start screen until start button is pressed
+[row_clicked,col_clicked] = getMouseInput(game_scene);
+while(background(row_clicked, col_clicked) ~= blue_square && background(row_clicked, col_clicked) ~= nooption)
+    [row_clicked,col_clicked] = getMouseInput(game_scene);
+end
+foreground = balanceDisplay(startingBank, startingGoal, foreground);
+drawScene(game_scene, background, foreground)
 
 % Calls our end condition function, which outputs a true or false if the
 % game is completed or not
