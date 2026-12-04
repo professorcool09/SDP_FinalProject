@@ -29,13 +29,13 @@ function [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_
     yesGoal = [400 0 150 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 100 0];
     % Goal progress changes
     % May not match up with questions properly
-    noBank = [800 400 200 0 0 0 0 0 200 -60 0 0 0 0 0 0 0 0 500 -200];
+    noBank = [800 500 200 0 0 0 0 0 200 -60 0 0 0 0 0 0 0 0 500 -200];
 
     noGoal = [0 100 0 25 150 -600 40 -75 -25 0 25 100 15 60 -15 -300 -150 -100 -100 200];
     % Provides random order of unique question indexes based on requested
     % num of questions
     order = randperm(length(questions), num_questions);
-    
+    disp(order)
     % Creates the list of questions and values based on the indexes
     % generated previously
     questions = questions(order);

@@ -50,9 +50,9 @@ background(6:7, 9:11) = nooption;
 %bank balance indicator
 foreground(size(background,1) - 3, 3) = dollar_sprite;
 foreground(size(background,1) - 3, 4) = colon_sprite;
-foreground(size(background,1) - 3, 5) = sprite0 + 5;
-foreground(size(background,1) - 3, 6) = sprite0 + 0;
-foreground(size(background,1) - 3, 7) = sprite0 + 0;
+%foreground(size(background,1) - 3, 5) = sprite0 + 5;
+%foreground(size(background,1) - 3, 6) = sprite0 + 0;
+%foreground(size(background,1) - 3, 7) = sprite0 + 0;
 
 %Progress indicator
 progressidx = 3;
@@ -61,6 +61,7 @@ progressidx = progressidx-1;
 startingBank = 500;
 startingGoal = 0;
 
+foreground = balanceDisplay(startingBank, startingGoal, foreground);
 drawScene(game_scene, background, foreground)
 
 
@@ -68,14 +69,15 @@ drawScene(game_scene, background, foreground)
 %Current number of questions for demo is 3
 num_questions = 10;
 current_question = 1;
+[questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_questions);
 [isComplete, message] = completion_checker(num_questions, startingGoal, startingBank);
 while ~isComplete
 
     % Calls our questionRandomizer function
-    [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_questions);
+
     
     % Displays question
-    title(questions(1), "FontSize",14)
+    title(questions(current_question), "FontSize",14)
 
     % Checks whether yes or no is chosen and only those two
     [row_clicked,col_clicked] = getMouseInput(game_scene);
@@ -103,14 +105,16 @@ while ~isComplete
 
     % Updates bank balance values (look to upgrade this to a function to
     % allow for more than 3 digit numbers in bank balance. 
-    background(size(background,1) - 3, 5) = sprite0 + floor(startingBank / 100);
-    background(size(background,1) - 3, 6) = sprite0 + floor(mod(startingBank,100)/10);
-    background(size(background,1) - 3, 7) = sprite0 + floor(mod(startingBank, 10));
+    foreground = balanceDisplay(startingBank, startingGoal,foreground);
     drawScene(game_scene, background, foreground)
     
     disp("Qs left: " + (num_questions - current_question))
     disp("Are we at the goal?: " + startingGoal)
     disp("How much in my wallet twin: " + startingBank)
+    disp("YesBank: " + yesBank(current_question))
+    disp("YesGoal: " + yesGoal(current_question))
+    disp("NoBank: " + noBank(current_question))
+    disp("NoGoal: " + noGoal(current_question))
     [isComplete, message] = completion_checker(num_questions - current_question, startingGoal, startingBank);
     current_question = current_question + 1;
 end
