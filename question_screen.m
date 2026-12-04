@@ -69,13 +69,14 @@ drawScene(game_scene, background, foreground)
 %Current number of questions for demo is 3
 num_questions = 10;
 current_question = 1;
+
+% Calls our questionRandomizer function
 [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_questions);
+
+% Calls our end condition function, which outputs a true or false if the
+% game is completed or not
 [isComplete, message] = completion_checker(num_questions, startingGoal, startingBank);
 while ~isComplete
-
-    % Calls our questionRandomizer function
-
-    
     % Displays question
     title(questions(current_question), "FontSize",14)
 

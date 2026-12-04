@@ -35,7 +35,8 @@ function [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_
     % Provides random order of unique question indexes based on requested
     % num of questions
     order = randperm(length(questions), num_questions);
-    disp(order)
+    %disp(order)
+    
     % Creates the list of questions and values based on the indexes
     % generated previously
     questions = questions(order);
