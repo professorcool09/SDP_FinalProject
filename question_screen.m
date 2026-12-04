@@ -48,15 +48,15 @@ background(6:7, 5:7) = blue_square;
 background(6:7, 9:11) = nooption;
 
 %bank balance indicator
-background(size(background,1) - 3, 3) = dollar_sprite;
-background(size(background,1) - 3, 4) = colon_sprite;
-background(size(background,1) - 3, 5) = sprite0 + 5;
-background(size(background,1) - 3, 6) = sprite0 + 0;
-background(size(background,1) - 3, 7) = sprite0 + 0;
+foreground(size(background,1) - 3, 3) = dollar_sprite;
+foreground(size(background,1) - 3, 4) = colon_sprite;
+foreground(size(background,1) - 3, 5) = sprite0 + 5;
+foreground(size(background,1) - 3, 6) = sprite0 + 0;
+foreground(size(background,1) - 3, 7) = sprite0 + 0;
 
 %Progress indicator
 progressidx = 3;
-background(size(background,1) - 2, progressidx:(size(background, 2) - 2)) = empty_bar;
+foreground(size(background,1) - 2, progressidx:(size(background, 2) - 2)) = empty_bar;
 progressidx = progressidx-1;
 startingBank = 500;
 startingGoal = 0;
@@ -108,9 +108,9 @@ while ~isComplete
     background(size(background,1) - 3, 7) = sprite0 + floor(mod(startingBank, 10));
     drawScene(game_scene, background, foreground)
     
-    disp("1: " + (num_questions - current_question))
-    disp("2: " + startingGoal)
-    disp("3: " + startingBank)
+    disp("Qs left: " + (num_questions - current_question))
+    disp("Are we at the goal?: " + startingGoal)
+    disp("How much in my wallet twin: " + startingBank)
     [isComplete, message] = completion_checker(num_questions - current_question, startingGoal, startingBank);
     current_question = current_question + 1;
 end
