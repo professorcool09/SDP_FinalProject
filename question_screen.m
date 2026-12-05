@@ -69,7 +69,7 @@ current_question = 1;
 
 %Calls start screen until start button is pressed
 [row_clicked,col_clicked] = getMouseInput(game_scene);
-while(background(row_clicked, col_clicked) ~= blue_square && background(row_clicked, col_clicked) ~= nooption)
+while(background(row_clicked, col_clicked) ~= blue_square)
     [row_clicked,col_clicked] = getMouseInput(game_scene);
 end
 foreground = balanceDisplay(startingBank, startingGoal, foreground);
@@ -85,7 +85,7 @@ while ~isComplete
 
     % Checks whether yes or no is chosen and only those two
     [row_clicked,col_clicked] = getMouseInput(game_scene);
-    while(background(row_clicked, col_clicked) ~= blue_square && background(row_clicked, col_clicked) ~= nooption)
+    while(background(row_clicked, col_clicked) ~= blue_square)
         [row_clicked,col_clicked] = getMouseInput(game_scene);
     end
     if (row_clicked >= 6 && row_clicked <= 7) && (col_clicked >= 5 && col_clicked <= 7)
