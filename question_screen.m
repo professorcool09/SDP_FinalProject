@@ -50,9 +50,8 @@ foreground(size(background,1) - 3, 4) = colon_sprite;
 
 
 %Progress indicator
-progressidx = 3;
-foreground(size(background,1) - 2, progressidx:(size(background, 2) - 2)) = empty_bar;
-progressidx = progressidx-1;
+
+foreground(size(background,1) - 2, 3:(size(background, 2) - 2)) = empty_bar;
 startingBank = 500;
 startingGoal = 0;
 
@@ -67,11 +66,6 @@ current_question = 1;
 % Calls our questionRandomizer function
 [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_questions);
 
-%Calls start screen until start button is pressed
-[row_clicked,col_clicked] = getMouseInput(game_scene);
-while(background(row_clicked, col_clicked) ~= blue_square)
-    [row_clicked,col_clicked] = getMouseInput(game_scene);
-end
 foreground = balanceDisplay(startingBank, startingGoal, foreground);
 drawScene(game_scene, background, foreground)
 text(365, 470, 'YES', "FontSize", 28)
@@ -91,19 +85,9 @@ while ~isComplete
     if (row_clicked >= 6 && row_clicked <= 7) && (col_clicked >= 5 && col_clicked <= 7)
         startingBank = startingBank + yesBank(current_question);
         startingGoal = startingGoal + yesGoal(current_question);
-        if yesGoal(current_question) > 0
-            % Updates visual progress bar
-            progressidx = progressidx + 2;
-            background(size(background,1) - 2, 3:progressidx) = full_bar;
-        end
     elseif (row_clicked >= 6 && row_clicked <= 7) && (col_clicked >= 9 && col_clicked <= 11)
         startingBank = startingBank + noBank(current_question);
         startingGoal = startingGoal + noGoal(current_question);
-        if noGoal(current_question) > 0
-            % Updates visual progress bar
-            progressidx = progressidx + 2;
-            background(size(background,1) - 2, 3:progressidx) = full_bar;
-        end
     end
     
 
@@ -119,6 +103,7 @@ while ~isComplete
     disp("YesGoal: " + yesGoal(current_question))
     disp("NoBank: " + noBank(current_question))
     disp("NoGoal: " + noGoal(current_question))
+    disp("ProgressBar: " + floor(startingGoal/500 * 11))
     [isComplete, message] = completion_checker(num_questions - current_question, startingGoal, startingBank);
     current_question = current_question + 1;
 end

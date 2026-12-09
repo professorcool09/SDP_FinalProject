@@ -38,9 +38,15 @@ background(3,10) = sink_sprite;
 background(5,3) = stove_sprite;
 
 %start button
-background(5:7, 6:10 ) = blue_square;
+background(5:7, 6:10) = blue_square;
 
 
 drawScene(game_scene, background, foreground)
-text(420,450, 'START' , "FontSize", 50, "FontWeight","bold")
-title("Will you survive as a broke college student?", FontSize = 14);
+text(400,450, 'START' , "FontSize", 50, "FontWeight","bold")
+title("Can you survive as a broke college student?", FontSize = 14);
+
+%Calls start screen until start button is pressed
+[row_clicked,col_clicked] = getMouseInput(game_scene);
+while(background(row_clicked, col_clicked) ~= blue_square)
+    [row_clicked,col_clicked] = getMouseInput(game_scene);
+end
