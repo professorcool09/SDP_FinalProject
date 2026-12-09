@@ -7,6 +7,7 @@ function [isComplete, message] = completion_checker(questionsRemaining, gameScor
     elseif gameScore >= 700 
         isComplete = true;
         message = 'Victory: Goal Complete';
+        
     else 
         isComplete = false;
         message = 'In Progress';

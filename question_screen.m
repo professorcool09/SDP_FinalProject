@@ -89,7 +89,7 @@ while ~isComplete
         startingBank = startingBank + noBank(current_question);
         startingGoal = startingGoal + noGoal(current_question);
     end
-    
+  
 
     % Updates bank balance values (look to upgrade this to a function to
     % allow for more than 3 digit numbers in bank balance. 
@@ -109,3 +109,8 @@ while ~isComplete
 end
 
 disp(message)
+if strcmpi(message,'Victory: Goal Complete') 
+    victory_screen(game_scene)
+elseif strcmpi(message, 'Defeat: Goal Not Met')
+    defeat_screen(game_scene)
+end
