@@ -54,7 +54,7 @@ function foreground = balanceDisplay(bankBalance, goalProgress, foreground)
         foreground(size(foreground,1) - 3, 9) = 1;
     end
     
-    progressAmount = max(0, floor(goalProgress/500 * progressFullfilled));
+    progressAmount = max(0, floor(goalProgress/700 * progressFullfilled));
     if (progressAmount > 11)
         progressAmount = 11;
     end

@@ -56,8 +56,8 @@ startingBank = 500;
 startingGoal = 0;
 
 start_screen(game_scene)
-
-
+drawScene(game_scene, ones(11,15) * blank_sprite)
+instruction_screen(game_scene)
 %Question randomizing logic
 %Current number of questions to run game
 num_questions = 20;
@@ -96,14 +96,14 @@ while ~isComplete
     foreground = balanceDisplay(startingBank, startingGoal,foreground);
     drawScene(game_scene, background, foreground)
     
-    disp("Qs left: " + (num_questions - current_question))
-    disp("Are we at the goal?: " + startingGoal)
-    disp("How much in my wallet twin: " + startingBank)
-    disp("YesBank: " + yesBank(current_question))
-    disp("YesGoal: " + yesGoal(current_question))
-    disp("NoBank: " + noBank(current_question))
-    disp("NoGoal: " + noGoal(current_question))
-    disp("ProgressBar: " + floor(startingGoal/500 * 11))
+    %disp("Qs left: " + (num_questions - current_question))
+    %disp("Are we at the goal?: " + startingGoal)
+    %disp("How much in my wallet twin: " + startingBank)
+    %disp("YesBank: " + yesBank(current_question))
+    %disp("YesGoal: " + yesGoal(current_question))
+    %disp("NoBank: " + noBank(current_question))
+    %disp("NoGoal: " + noGoal(current_question))
+    %disp("ProgressBar: " + floor(startingGoal/500 * 11))
     [isComplete, message] = completion_checker(num_questions - current_question, startingGoal, startingBank);
     current_question = current_question + 1;
 end

@@ -4,7 +4,7 @@ function [isComplete, message] = completion_checker(questionsRemaining, gameScor
     if questionsRemaining == 0 || bankBalance <= 0
         isComplete = true;
         message = 'Defeat: Goal Not Met';   
-    elseif gameScore >= 500 
+    elseif gameScore >= 700 
         isComplete = true;
         message = 'Victory: Goal Complete';
     else 
