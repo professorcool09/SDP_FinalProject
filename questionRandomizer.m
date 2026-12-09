@@ -6,7 +6,7 @@ function [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_
         'You receive a $200 bonus. Will you save $150?'                         %3
         'Will you spend $50 going out with friends to the movies?'
         'Will you spend $300 on the new phone?'
-        'Your $600 rent is due tomorrow. Can you pay it?'
+        'Your $400 rent is due tomorrow. Can you pay it?'
         'You are having friends over for a party. Will you spend $80 on food?'
         'Your electricity bill is $75. Will you pay it?'
         'You got paid and have $200 left after bills. Will you spend $100 on groceries?'
@@ -24,14 +24,14 @@ function [questions, yesBank, noBank, yesGoal, noGoal] = questionRandomizer(num_
     };
     % Bank balance changes
     % May not match up with questions properly
-    yesBank = [400 400 50 -50 -300 -600 -80 -75 100 -40 -50 -200 -30 -120 -30 -300 -150 -100 300 -400];
+    yesBank = [400 400 50 -50 -300 -400 -80 -75 100 -40 -50 -200 -30 -120 -30 -300 -150 -100 300 -400];
 
     yesGoal = [400 0 150 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 100 0];
     % Goal progress changes
     % May not match up with questions properly
     noBank = [800 500 200 0 0 0 0 0 200 -60 0 0 0 0 0 0 0 0 500 -200];
 
-    noGoal = [0 100 0 25 150 -600 40 -75 -25 0 25 100 15 60 -15 -300 -150 -100 -100 200];
+    noGoal = [0 100 0 25 150 -400 40 -75 -25 0 25 100 15 60 -15 -300 -150 -100 -100 200];
     % Provides random order of unique question indexes based on requested
     % num of questions
     order = randperm(length(questions), num_questions);
