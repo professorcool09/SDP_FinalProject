@@ -48,7 +48,7 @@ background(6:7, 9:11) = blue_square;
 foreground(size(background,1) - 3, 3) = dollar_sprite;
 foreground(size(background,1) - 3, 4) = colon_sprite;
 
-
+%billy bob joe
 %Progress indicator
 
 foreground(size(background,1) - 2, 3:(size(background, 2) - 2)) = empty_bar;
